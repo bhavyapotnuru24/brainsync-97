@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RushBite | Drive-Thru</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            🍔 <b>Rush</b>Bite
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#pickup">Pickup</a>
+        </nav>
+
+        <div class="header-right">
+
+            <button onclick="toggleTheme()" class="icon-btn">
+                🌙
+            </button>
+
+            <button onclick="openCart()" class="cart-btn">
+                🛒 Cart
+                <span id="cartCount">0</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                ⚡ FAST • FRESH • READY
+            </span>
+
+            <h1>
+                Hungry?<br>
+                <span>We've got you.</span>
+            </h1>
+
+            <p>
+                Order your favorites online, choose your
+                pickup time, and skip the queue.
+            </p>
+
+            <button
+                class="main-btn"
+                onclick="scrollToMenu()">
+
+                Order Now →
+
+            </button>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="circle">
+                🍔
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MENU ================= -->
+
+    <section class="menu" id="menu">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="orange">
+                    OUR MENU
+                </span>
+
+                <h2>
+                    Cravings, sorted.
+                </h2>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <input
+                type="text"
+                id="search"
+                placeholder="🔍 Search food..."
+                oninput="searchFood()">
+
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+
+        <div class="categories">
+
+            <button
+                onclick="loadMeals('Seafood')">
+
+                🍤 Seafood
+
+            </button>
+
+
+            <button
+                onclick="loadMeals('Chicken')">
+
+                🍗 Chicken
+
+            </button>
+
+
+            <button
+                onclick="loadMeals('Vegetarian')">
+
+                🥗 Vegetarian
+
+            </button>
+
+
+            <button
+                onclick="loadMeals('Dessert')">
+
+                🍰 Dessert
+
+            </button>
+
+        </div>
+
+
+        <!-- FOOD FROM API -->
+
+        <div
+            id="foodContainer"
+            class="food-grid">
+
+            <p class="loading">
+                🍳 Loading delicious food...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PICKUP ================= -->
+
+    <section
+        class="pickup"
+        id="pickup">
+
+        <span class="orange">
+            DRIVE-THRU PICKUP
+        </span>
+
+        <h2>
+            Skip the queue. 🚗
+        </h2>
+
+        <p>
+            Choose a pickup slot and we'll
+            have your order ready.
+        </p>
+
+
+        <div class="slots">
+
+            <button>
+                12:30 PM
+            </button>
+
+            <button>
+                12:45 PM
+            </button>
+
+            <button>
+                1:00 PM
+            </button>
+
+            <button>
+                1:15 PM
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CART ================= -->
+
+    <div
+        id="cartPanel"
+        class="cart-panel">
+
+
+        <div class="cart-header">
+
+            <h2>
+                Your Order 🛒
+            </h2>
+
+            <button
+                onclick="closeCart()">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <!-- CART ITEMS -->
+
+        <div id="cartItems">
+
+            <!-- JavaScript will insert
+                 food items here -->
+
+        </div>
+
+
+        <!-- TOTAL -->
+
+        <div class="cart-total">
+
+            <span>
+                Total
+            </span>
+
+            <strong>
+
+                ₹<span id="total">
+                    0
+                </span>
+
+            </strong>
+
+        </div>
+
+
+        <!-- CHECKOUT -->
+
+        <button
+            class="checkout"
+            onclick="openCheckout()">
+
+            Continue to Pickup →
+
+        </button>
+
+    </div>
+
+
+    <!-- CART OVERLAY -->
+
+    <div
+        id="overlay"
+        onclick="closeCart()">
+
+    </div>
+
+
+    <!-- ================= CHECKOUT MODAL ================= -->
+
+    <div
+        id="checkoutModal"
+        class="checkout-modal">
+
+
+        <div class="checkout-box">
+
+
+            <!-- CLOSE -->
+
+            <button
+                class="close-checkout"
+                onclick="closeCheckout()">
+
+                ✕
+
+            </button>
+
+
+            <span class="orange">
+                DRIVE-THRU CHECKOUT
+            </span>
+
+
+            <h2>
+                Complete Your Order
+            </h2>
+
+
+            <!-- NAME -->
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Your Name">
+
+
+            <!-- VEHICLE NUMBER -->
+
+            <input
+                type="text"
+                id="carNumber"
+                placeholder="Vehicle Number">
+
+
+            <!-- PICKUP -->
+
+            <h3>
+                Select Pickup Time
+            </h3>
+
+
+            <div class="checkout-slots">
+
+
+                <button
+                    onclick="selectSlot(this)">
+
+                    12:30 PM
+
+                </button>
+
+
+                <button
+                    onclick="selectSlot(this)">
+
+                    12:45 PM
+
+                </button>
+
+
+                <button
+                    onclick="selectSlot(this)">
+
+                    1:00 PM
+
+                </button>
+
+
+                <button
+                    onclick="selectSlot(this)">
+
+                    1:15 PM
+
+                </button>
+
+
+            </div>
+
+
+            <!-- PLACE ORDER -->
+
+            <button
+                class="place-order"
+                onclick="placeOrder()">
+
+                🚗 Place Order
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>
+            🍔 RushBite
+        </h3>
+
+        <p>
+            Order. Drive. Pick up. Done.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
